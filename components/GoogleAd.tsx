@@ -1,20 +1,30 @@
 import React, {useEffect, useState} from 'react';
 
 const timeout = 200;
-function GoogleAd({ classNames = "", slot, googleAdId, style, format = "autorelaxed" }) {
 
-  const [googleInit, setGoogleInit] = useState(0);
+interface GoogleAdProps {
+  classNames?: string;
+  slot: string;
+  googleAdId: string;
+  style?: React.CSSProperties;
+  format?: string;
+}
+
+function GoogleAd({ classNames = "", slot, googleAdId, style, format = "autorelaxed" }: GoogleAdProps) {
+
+  const [googleInit, setGoogleInit] = useState<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     if (!googleInit) {
-      setGoogleInit(setTimeout(() => {
+      const timer = setTimeout(() => {
         if (typeof window !== 'undefined')
           ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
-      }, timeout));
+      }, timeout);
+      setGoogleInit(timer);
     }
 
     return () => {
-      clearTimeout(googleInit);
+      if (googleInit) clearTimeout(googleInit);
     }
   }, [googleInit])
 

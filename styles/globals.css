@@ -1,6 +1,17 @@
 a {
   color: #aaccff;
   text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+  color: #bbddff;
+  text-decoration: underline;
+}
+
+a:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
 }
 
 @media (max-width: 768px){
@@ -14,10 +25,13 @@ a {
 
 .header-container {
   display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .header-flex-description {
   flex: 1 1 0;
+  min-width: 0; /* Prevents flex overflow */
 }
 
 .header-flex-app-store {
@@ -26,15 +40,14 @@ a {
 }
 
 @media (max-width: 600px){
-
   .header-flex-app-store {
     flex: 0 1 180px;
   }
 }
 
-
 .header-title {
   flex: 1 1 0;
+  min-width: 0; /* Prevents flex overflow */
 }
 
 .header-user {
@@ -43,14 +56,18 @@ a {
   text-align: right;
   display: flex;
   flex-direction: row-reverse;
+  align-items: center;
 }
 
 .header-title h3 {
   font-size: 2.5rem;
+  line-height: 1.2;
+  margin: 0;
 }
 
 .header-description {
   margin-top: 8px;
+  line-height: 1.6;
 }
 
 @media screen and (max-width: 768px) {
@@ -59,23 +76,42 @@ a {
   }
 }
 
-@media (max-width: 768px)  {
+@media (max-width: 768px) {
   .header-container {
-    /* flex-direction: column; */
+    gap: 0.5rem;
   }
 
   .header-title {
     flex: 1 1 0;
+    min-width: 0;
   }
 
   .header-title h3 {
     font-size: 1.8rem;
+    word-wrap: break-word;
   }
 
   .header-user {
     flex-basis: 200px;
     flex-direction: column;
     gap: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-title h3 {
+    font-size: 1.5rem;
+  }
+  
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .header-user {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-end;
   }
 }
 
@@ -90,4 +126,51 @@ a {
   border-radius: 3px;
   margin-top: 2px;
   vertical-align: middle;
+}
+
+/* Loading states */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better focus visibility */
+*:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+/* Improve image loading */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Accessibility - Skip to main content link */
+.skip-to-main {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #1976d2;
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-to-main:focus {
+  top: 0;
 }
