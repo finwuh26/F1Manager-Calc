@@ -15,6 +15,7 @@ import storage from 'redux-persist/lib/storage'
 import createCloudStorage from "../libs/storage/cloudStorage";
 import dynamic from "next/dynamic";
 import {useEffect, useState} from "react";
+import { initWebVitals } from "../libs/analytics/webVitals";
 
 ReactGA.initialize("G-XNCFQVHQMX");
 
@@ -31,7 +32,13 @@ const theme = createTheme({
       'Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"',
   },
 });
+
 export function MyApp({Component, pageProps: { session, ...pageProps }}) {
+  // Initialize web vitals monitoring
+  useEffect(() => {
+    initWebVitals();
+  }, []);
+
   return (
     <SessionProvider session={session} refetchInterval={7 * 60}>
       <Head>
