@@ -35,8 +35,14 @@ export function MyApp({Component, pageProps: { session, ...pageProps }}) {
   return (
     <SessionProvider session={session} refetchInterval={7 * 60}>
       <Head>
-        <meta name="viewport" content="initial-scale=1, width=device-width" />
-        <title>F1 Manager Setup Calculator</title>
+        <meta name="viewport" content="initial-scale=1, width=device-width, maximum-scale=5" />
+        <title>F1 Manager Setup Calculator - Optimize Your Car Setups</title>
+        <meta name="application-name" content="F1 Manager Setup Calculator" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="F1 Setup Calc" />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="mobile-web-app-capable" content="yes" />
       </Head>
       <ThemeProvider theme={theme}>
         <SnackbarProvider maxSnack={3} anchorOrigin={{ vertical: 'top', horizontal: 'right'}}>

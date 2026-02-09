@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Allow crawling of all content
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://f1setup.it/sitemap.xml
