@@ -1,0 +1,17 @@
+{
+  "name": "F1 Manager Setup Calculator",
+  "short_name": "F1 Setup Calc",
+  "description": "Optimize your Formula 1 Manager car setups with our advanced calculator",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#1976d2",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

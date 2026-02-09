@@ -434,7 +434,7 @@ export const tracks: Track[] = [
 
 
 ].map(x => {
-  const sx = TracksGame22[x.trackcode] || {
+  const sx = (TracksGame22 as any)[x.trackcode] || {
     perfectEffects: [
       [0,1],[0,1],[0,1],[0,1],[0,1]
     ],
@@ -444,7 +444,7 @@ export const tracks: Track[] = [
   };
   return {
     ...x,
-    perfectEffects: sx.perfectEffects.map(x => [x[0] - 0.01, x[1] + 0.01]),
+    perfectEffects: sx.perfectEffects.map((pe: number[]) => [pe[0] - 0.01, pe[1] + 0.01]),
     perfectSetups: [
       [0,2],[0,2],[0,2],[0,2],[0,2]
     ], /*[
@@ -459,7 +459,7 @@ export const tracks: Track[] = [
   }
 });
 
-export const trackMap = {};
+export const trackMap: Record<string, Track> = {};
 
 for(const t of tracks) {
   trackMap[t.id] = t;

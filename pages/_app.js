@@ -15,6 +15,7 @@ import storage from 'redux-persist/lib/storage'
 import createCloudStorage from "../libs/storage/cloudStorage";
 import dynamic from "next/dynamic";
 import {useEffect, useState} from "react";
+import { initWebVitals } from "../libs/analytics/webVitals";
 
 ReactGA.initialize("G-XNCFQVHQMX");
 
@@ -31,12 +32,24 @@ const theme = createTheme({
       'Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"',
   },
 });
+
 export function MyApp({Component, pageProps: { session, ...pageProps }}) {
+  // Initialize web vitals monitoring
+  useEffect(() => {
+    initWebVitals();
+  }, []);
+
   return (
     <SessionProvider session={session} refetchInterval={7 * 60}>
       <Head>
-        <meta name="viewport" content="initial-scale=1, width=device-width" />
-        <title>F1 Manager Setup Calculator</title>
+        <meta name="viewport" content="initial-scale=1, width=device-width, maximum-scale=5" />
+        <title>F1 Manager Setup Calculator - Optimize Your Car Setups</title>
+        <meta name="application-name" content="F1 Manager Setup Calculator" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="F1 Setup Calc" />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="mobile-web-app-capable" content="yes" />
       </Head>
       <ThemeProvider theme={theme}>
         <SnackbarProvider maxSnack={3} anchorOrigin={{ vertical: 'top', horizontal: 'right'}}>
